@@ -674,6 +674,28 @@ h2 {
   letter-spacing: 0.04em;
 }
 
+.palette.is-many .swatch {
+  min-height: 122px;
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.palette.is-many .swatch__num {
+  font-size: 0.66rem;
+}
+
+.palette.is-many .swatch__hex {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.palette.is-many .swatch__base {
+  top: 10px;
+  right: 10px;
+  padding: 2px 6px;
+  font-size: 0.6rem;
+}
+
 @keyframes swatch-in {
   from {
     opacity: 0;
@@ -765,6 +787,12 @@ h2 {
     min-height: 124px;
     padding: 12px;
     border-radius: 16px;
+  }
+
+  .palette.is-many .swatch {
+    flex-basis: 102px;
+    min-height: 100px;
+    padding: 10px 12px;
   }
 
   .hex-wrap {

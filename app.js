@@ -15,7 +15,8 @@ const srStatus = document.getElementById('srStatus');
 const toast = document.getElementById('toast');
 
 const MIN_COUNT = 2;
-const MAX_COUNT = 10;
+const MAX_COUNT = 24;
+const COMPACT_FROM = 11;
 const narrowQuery = window.matchMedia('(max-width: 680px)');
 
 const HARMONIES = {
@@ -192,7 +193,15 @@ function buildShades(hex, count, harmonyKey) {
   }
 
   // Выбранный цвет всегда присутствует в палитре.
-  shades[baseIndex] = normalizeHex(hex) || shades[baseIndex];
+  const baseHex = normalizeHex(hex) || shades[baseIndex];
+  const existingIndex = shades.indexOf(baseHex);
+
+  if (existingIndex !== -1) {
+    // Оттенок уже совпал с выбранным цветом — просто помечаем его.
+    baseIndex = existingIndex;
+  } else {
+    shades[baseIndex] = baseHex;
+  }
 
   return { shades, baseIndex };
 }
@@ -238,11 +247,22 @@ function markDirty() {
   generateBtn.classList.add('is-dirty');
 }
 
+function desktopColumns(count) {
+  if (count <= 6) return count;
+
+  // Для 7–24 цветов выбираем 5 или 6 колонок так, чтобы в последнем ряду
+  // оставалось меньше всего пустых мест.
+  const emptyInFive = (5 - (count % 5)) % 5;
+  const emptyInSix = (6 - (count % 6)) % 6;
+  return emptyInSix <= emptyInFive ? 6 : 5;
+}
+
 function layoutPalette() {
   const isNarrow = narrowQuery.matches;
-  const columns = isNarrow ? 3 : state.count <= 6 ? state.count : 5;
+  const columns = isNarrow ? 3 : desktopColumns(state.count);
 
   palette.style.setProperty('--cols', columns);
+  palette.classList.toggle('is-many', state.count >= COMPACT_FROM);
 }
 
 function renderPalette(shades, baseIndex) {
